@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Machine Problem 5 - Activity 2</title>
+</head>
+<body>
+    <h1>Activity 2: Search for a Value</h1>
+    <label>Enter a number:</label>
+    <input type="number" id="numberInput">
+    <button onclick="addNumber()">Add Number</button>
+    <p id="Array"></p>
+    <br>
+    <label>Enter value to search:</label>
+    <input type="number" id="searchInput">
+
+    <button onclick="searchValue()">Search</button>
+
+    <p id="searchOutput"></p>
+
+
+    <script>
+
+        let numbers = [];
+
+
+        function addNumber() {
+
+            let input = document.getElementById("numberInput").value;
+
+            let number = Number(input);
+
+            numbers[numbers.length] = number;
+
+            document.getElementById("Array").innerHTML =
+                "Array: [" + numbers + "]";
+
+            document.getElementById("numberInput").value = "";
+        }
+        function searchValue() {
+            let search = Number(
+                document.getElementById("searchInput").value
+            );
+            let found = false;
+            let index = -1;
+
+            for (let i = 0; i < numbers.length; i++) {
+                if (numbers[i] == search) {
+                    found = true;
+                    index = i;
+                    break;
+                }
+            }
+            if (found == true) {
+
+                document.getElementById("searchOutput").innerHTML =
+                    "Value " + search +
+                    " was found at index " + index + ".";
+            } else {
+                document.getElementById("searchOutput").innerHTML =
+                    "Value " + search +
+                    " does not exist in the array.";
+            }
+        }
+  </script>
+</body>
+</html>
